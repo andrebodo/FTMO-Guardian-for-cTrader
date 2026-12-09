@@ -8,11 +8,11 @@ A cTrader plugin, written in Python, that gives you a compact trading panel on t
 
 It never opens a trade on its own. Orders come only from your click or drop on the panel.
 
-![Chart locked after a daily target, with a news no-trade zone](images/locked-news.png)
-
-*Locked after a daily target, with a news release marked as a no-trade zone.*
+![Chart with the trading panel open and the Guard active](images/panel.png)
 
 ## Trading panel
+
+<img src="images/panel-closeup.png" alt="The open trading panel: Sell and Buy, size, percent buttons and drag handles" width="286">
 
 - Sell and Buy with live prices, in your chart's own colours. The panel shrinks to just those two when the pointer leaves it.
 - Lot size box with minus and plus, and 25% / 50% / 100% of your saved size for the symbol.
@@ -42,6 +42,10 @@ Loss limits are acted on early, by a safety margin you set.
 A chart that is in a no-trade zone shows **NO TRADE ZONE** in red, with shading on low timeframes. The numbers at the top left show how much of each limit is used.
 
 A locked Guard cannot be switched off until the lock ends.
+
+![Chart locked after a daily target, with a news no-trade zone](images/locked-news.png)
+
+*Locked after a daily target, with a news release marked as a no-trade zone.*
 
 ## Install
 
