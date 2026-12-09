@@ -8,6 +8,10 @@ A cTrader plugin, written in Python, that gives you a compact trading panel on t
 
 It never opens a trade on its own. Orders come only from your click or drop on the panel.
 
+![Chart locked after a daily target, with a news no-trade zone](images/locked-news.png)
+
+*Locked after a daily target, with a news release marked as a no-trade zone.*
+
 ## Trading panel
 
 - Sell and Buy with live prices, in your chart's own colours. The panel shrinks to just those two when the pointer leaves it.
@@ -15,6 +19,8 @@ It never opens a trade on its own. Orders come only from your click or drop on t
 - Drag a handle onto the chart to place a pending order. Where you drop it decides stop or limit.
 - Side panel: pick a watchlist and save a size per symbol, with the value of each size shown. Type one value and "Apply to all" sets every symbol to the closest lot.
 - Bar close countdown.
+
+<img src="images/sidepanel.png" alt="Side panel with a watchlist, position sizes and their values" width="300">
 
 ## Rule guard
 
@@ -55,6 +61,11 @@ A locked Guard cannot be switched off until the lock ends.
 4. Adjust the rest. Each setting has a tooltip.
 
 Changing a setting restarts the plugin.
+
+| | |
+|---|---|
+| <img src="images/parameters1.png" alt="Parameters: panel, account, loss protection" width="380"> | <img src="images/parameters2.png" alt="Parameters: profit target, daily cap, market break" width="380"> |
+| <img src="images/parameters3.png" alt="Parameters: news and custom targets" width="380"> | <img src="images/parameters4.png" alt="Parameters: custom targets, notifications, logging" width="380"> |
 
 ## Know before you rely on it
 
