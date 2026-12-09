@@ -1,0 +1,203 @@
+{
+  "AccessRights": "None",
+  "Parameters": [
+    {
+      "Name": "ShowBarClose",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "Panel",
+      "Description": "Show the BAR CLOSE countdown at the top right of each chart."
+    },
+    {
+      "Name": "CloseDelayMs",
+      "Type": "Integer",
+      "DefaultValue": 500,
+      "Group": "Panel",
+      "MinValue": 0,
+      "MaxValue": 2000,
+      "Step": 250,
+      "Description": "How long the pointer may be off the order panel before it collapses to Sell and Buy. In milliseconds: 500 is half a second."
+    },
+    {
+      "Name": "AccountType",
+      "Type": "Enum",
+      "EnumTypeFullName": "cAlgo.Plugins.FtmoAccountType",
+      "DefaultValue": "OneStepChallenge",
+      "Group": "Account",
+      "Description": "Which FTMO account this is. 1-Step Challenge: loss limits, profit target and daily cap. 1-Step Funded: loss limits, plus news and market break protection."
+    },
+    {
+      "Name": "GuardOn",
+      "Type": "Boolean",
+      "DefaultValue": false,
+      "Group": "Loss protection",
+      "Description": "Yes: close trades and cancel pending orders before a loss limit is broken. While locked, choosing No does nothing until the lock ends."
+    },
+    {
+      "Name": "SafetyMarginPercent",
+      "Type": "Double",
+      "DefaultValue": 0.5,
+      "Group": "Loss protection",
+      "MinValue": 0,
+      "MaxValue": 2.99,
+      "Step": 0.1,
+      "Description": "Act this much before FTMO's limit, as % of starting capital. 0.5 on the 3% daily limit closes everything at a 2.5% loss. Same on the 10% max loss."
+    },
+    {
+      "Name": "WarningPercent",
+      "Type": "Double",
+      "DefaultValue": 80,
+      "Group": "Loss protection",
+      "MinValue": 1,
+      "MaxValue": 100,
+      "Step": 1,
+      "Description": "Popup when this share of a loss limit is used. 80 means a warning at a 2.4% daily loss."
+    },
+    {
+      "Name": "BufferInDollars",
+      "Type": "Boolean",
+      "DefaultValue": false,
+      "Group": "Profit target",
+      "Description": "No: BufferAmount is a % of starting capital. Yes: BufferAmount is in dollars."
+    },
+    {
+      "Name": "BufferAmount",
+      "Type": "Double",
+      "DefaultValue": 0.5,
+      "Group": "Profit target",
+      "MinValue": 0,
+      "MaxValue": 1000000,
+      "Step": 0.1,
+      "Description": "Extra profit above the target before closing, to cover spread. 0.5 (percent) closes at 10.5%. The target rises if one day is more than half of your profit."
+    },
+    {
+      "Name": "StayLockedAfterTarget",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "Profit target",
+      "Description": "Yes: no more trading after the profit target, unless slippage leaves the closed profit short of it. No: close everything once, then allow trading."
+    },
+    {
+      "Name": "DailyCapOn",
+      "Type": "Boolean",
+      "DefaultValue": false,
+      "Group": "Daily profit cap",
+      "Description": "Challenge only. Lock for the day when one day's profit gets too large for the best day rule."
+    },
+    {
+      "Name": "DailyCapPercent",
+      "Type": "Double",
+      "DefaultValue": 50,
+      "Group": "Daily profit cap",
+      "MinValue": 0.01,
+      "MaxValue": 100,
+      "Step": 1,
+      "Description": "Share of the profit target one day may make. 50 means 5% of starting capital. Closes everything and locks until 00:00 CE(S)T."
+    },
+    {
+      "Name": "BreakZoneHours",
+      "Type": "Double",
+      "DefaultValue": 2.5,
+      "Group": "Market break (funded only)",
+      "MinValue": 0.1,
+      "MaxValue": 168,
+      "Step": 0.5,
+      "Description": "How long before a market break of more than 2 hours the Guard closes that symbol's trades and pending orders and keeps it clear. Funded account with the Guard on."
+    },
+    {
+      "Name": "CloseBeforeNews",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "News (funded only)",
+      "Description": "Yes: close every trade and cancel every pending order before a restricted release. No: keep them and only block new orders on affected symbols."
+    },
+    {
+      "Name": "NewsMinutesBefore",
+      "Type": "Double",
+      "DefaultValue": 5,
+      "Group": "News (funded only)",
+      "MinValue": 2.5,
+      "MaxValue": 10080,
+      "Step": 0.5,
+      "Description": "How many minutes before a restricted release everything is closed. Never less than 2.5. The chart marks at least 5."
+    },
+    {
+      "Name": "LossHitDuringNews",
+      "Type": "Enum",
+      "EnumTypeFullName": "cAlgo.Plugins.FtmoNewsLossAction",
+      "DefaultValue": "Wait",
+      "Group": "News (funded only)",
+      "Description": "Only when closing before news is off. A loss limit is reached inside the news window: Wait closes when the window ends, Close closes at once."
+    },
+    {
+      "Name": "DailyTargetAmount",
+      "Type": "Double",
+      "DefaultValue": 0,
+      "Group": "Custom targets",
+      "MinValue": 0,
+      "MaxValue": 1000000,
+      "Step": 100,
+      "Description": "Profit wanted in one day, counted from the 00:00 CE(S)T balance. 0 means no daily target."
+    },
+    {
+      "Name": "DailyTargetInDollars",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "Custom targets",
+      "Description": "Yes: the daily amount is in dollars. No: it is a % of starting capital."
+    },
+    {
+      "Name": "CloseAtDailyTargetChallenge",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "Custom targets",
+      "Description": "Challenge: close everything and lock until 00:00 CE(S)T when the daily target is reached. No: only tell you."
+    },
+    {
+      "Name": "CloseAtDailyTargetFunded",
+      "Type": "Boolean",
+      "DefaultValue": false,
+      "Group": "Custom targets",
+      "Description": "Funded: close everything and lock until 00:00 CE(S)T when the daily target is reached. No: only tell you."
+    },
+    {
+      "Name": "FundedTargetAmount",
+      "Type": "Double",
+      "DefaultValue": 0,
+      "Group": "Custom targets",
+      "MinValue": 0,
+      "MaxValue": 1000000,
+      "Step": 100,
+      "Description": "Funded only. Profit wanted above the highest balance as the day opened. 0 means none."
+    },
+    {
+      "Name": "FundedTargetInDollars",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "Custom targets",
+      "Description": "Yes: the funded amount is in dollars. No: it is a % of starting capital."
+    },
+    {
+      "Name": "CloseAtFundedTarget",
+      "Type": "Boolean",
+      "DefaultValue": false,
+      "Group": "Custom targets",
+      "Description": "Close everything and lock until 00:00 CE(S)T when the funded target is reached. No: only tell you."
+    },
+    {
+      "Name": "PopupOn",
+      "Type": "Boolean",
+      "DefaultValue": true,
+      "Group": "Notifications",
+      "Description": "Show cTrader's popup for warnings, locks and news."
+    },
+    {
+      "Name": "LogLevel",
+      "Type": "Enum",
+      "EnumTypeFullName": "cAlgo.Plugins.FtmoLogLevel",
+      "DefaultValue": "Debug",
+      "Group": "Logging",
+      "Description": "How much goes into the plugin log. Error: failures only. Warning: also locks and Guard closes. Info: also start, orders and setting changes. Debug: everything."
+    }
+  ]
+}
